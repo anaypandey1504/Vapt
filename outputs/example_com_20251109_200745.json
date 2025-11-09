@@ -1,0 +1,527 @@
+{
+  "metadata": {
+    "generated_at": "2025-11-09T20:07:45.425559",
+    "target": "example.com",
+    "goal": "Scan example.com for web vulnerabilities",
+    "scan_duration": "0:00:48.987103"
+  },
+  "summary": {
+    "total_findings": 10,
+    "by_severity": {
+      "Critical": 0,
+      "High": 2,
+      "Medium": 3,
+      "Low": 5
+    },
+    "tools_executed": [
+      "validate_target",
+      "scan_ports",
+      "analyze_headers",
+      "scan_vuln_patterns"
+    ],
+    "tools_skipped": []
+  },
+  "findings": [
+    {
+      "tool": "scan_ports",
+      "type": "Open Port",
+      "severity": "Low",
+      "description": "Port 21 (FTP) is open",
+      "details": {
+        "port": 21,
+        "is_open": true,
+        "service": "FTP",
+        "banner": null
+      },
+      "timestamp": "2025-11-09T20:07:00.733489"
+    },
+    {
+      "tool": "scan_ports",
+      "type": "Open Port",
+      "severity": "Low",
+      "description": "Port 443 (HTTPS) is open",
+      "details": {
+        "port": 443,
+        "is_open": true,
+        "service": "HTTPS",
+        "banner": null
+      },
+      "timestamp": "2025-11-09T20:07:00.733489"
+    },
+    {
+      "tool": "scan_ports",
+      "type": "Open Port",
+      "severity": "Low",
+      "description": "Port 80 (HTTP) is open",
+      "details": {
+        "port": 80,
+        "is_open": true,
+        "service": "HTTP",
+        "banner": null
+      },
+      "timestamp": "2025-11-09T20:07:00.733489"
+    },
+    {
+      "tool": "analyze_headers",
+      "type": "Missing Security Header",
+      "severity": "High",
+      "description": "Missing security header: Strict-Transport-Security",
+      "details": {
+        "header": "Strict-Transport-Security",
+        "severity": "High",
+        "description": "HTTP Strict Transport Security"
+      },
+      "timestamp": "2025-11-09T20:07:01.856499"
+    },
+    {
+      "tool": "analyze_headers",
+      "type": "Missing Security Header",
+      "severity": "Medium",
+      "description": "Missing security header: X-Frame-Options",
+      "details": {
+        "header": "X-Frame-Options",
+        "severity": "Medium",
+        "description": "Clickjacking protection"
+      },
+      "timestamp": "2025-11-09T20:07:01.856499"
+    },
+    {
+      "tool": "analyze_headers",
+      "type": "Missing Security Header",
+      "severity": "Medium",
+      "description": "Missing security header: X-Content-Type-Options",
+      "details": {
+        "header": "X-Content-Type-Options",
+        "severity": "Medium",
+        "description": "MIME type sniffing protection"
+      },
+      "timestamp": "2025-11-09T20:07:01.856499"
+    },
+    {
+      "tool": "analyze_headers",
+      "type": "Missing Security Header",
+      "severity": "High",
+      "description": "Missing security header: Content-Security-Policy",
+      "details": {
+        "header": "Content-Security-Policy",
+        "severity": "High",
+        "description": "Content Security Policy"
+      },
+      "timestamp": "2025-11-09T20:07:01.856499"
+    },
+    {
+      "tool": "analyze_headers",
+      "type": "Missing Security Header",
+      "severity": "Low",
+      "description": "Missing security header: X-XSS-Protection",
+      "details": {
+        "header": "X-XSS-Protection",
+        "severity": "Low",
+        "description": "XSS filter (legacy)"
+      },
+      "timestamp": "2025-11-09T20:07:01.856499"
+    },
+    {
+      "tool": "analyze_headers",
+      "type": "Missing Security Header",
+      "severity": "Low",
+      "description": "Missing security header: Referrer-Policy",
+      "details": {
+        "header": "Referrer-Policy",
+        "severity": "Low",
+        "description": "Referrer information control"
+      },
+      "timestamp": "2025-11-09T20:07:01.856499"
+    },
+    {
+      "tool": "analyze_headers",
+      "type": "Missing Security Header",
+      "severity": "Medium",
+      "description": "Missing security header: Permissions-Policy",
+      "details": {
+        "header": "Permissions-Policy",
+        "severity": "Medium",
+        "description": "Feature policy control"
+      },
+      "timestamp": "2025-11-09T20:07:01.856499"
+    }
+  ],
+  "execution_history": [
+    {
+      "iteration": 1,
+      "tool": "validate_target",
+      "parameters": {
+        "target": "example.com"
+      },
+      "decision": {
+        "goal_complete": false,
+        "goal_complete_reason": "Target not yet validated",
+        "next_action": "validate_target",
+        "parameters": {
+          "target": "example.com"
+        },
+        "reasoning": "First step: validate the target",
+        "why": "Starting with target validation",
+        "confidence": 0.9
+      },
+      "result": {
+        "success": true,
+        "data": {
+          "target": "example.com",
+          "is_valid": true,
+          "target_type": "domain",
+          "ip_addresses": [
+            "23.192.228.80",
+            "23.192.228.84",
+            "23.215.0.136",
+            "23.215.0.138",
+            "23.220.75.232",
+            "23.220.75.245"
+          ],
+          "is_reachable": true,
+          "reachability_details": {
+            "https": {
+              "status_code": 200,
+              "accessible": true
+            }
+          }
+        },
+        "error": null
+      },
+      "timestamp": "2025-11-09T20:06:58.720579"
+    },
+    {
+      "iteration": 2,
+      "tool": "scan_ports",
+      "parameters": {
+        "target": "example.com"
+      },
+      "decision": {
+        "goal_complete": false,
+        "goal_complete_reason": "Port scan not completed",
+        "next_action": "scan_ports",
+        "parameters": {
+          "target": "example.com"
+        },
+        "reasoning": "Next: scan ports",
+        "why": "Proceeding with port scan",
+        "confidence": 0.8
+      },
+      "result": {
+        "success": true,
+        "data": {
+          "target": "example.com",
+          "ip": "23.192.228.80",
+          "ports_scanned": 14,
+          "open_ports": [
+            {
+              "port": 21,
+              "is_open": true,
+              "service": "FTP",
+              "banner": null
+            },
+            {
+              "port": 443,
+              "is_open": true,
+              "service": "HTTPS",
+              "banner": null
+            },
+            {
+              "port": 80,
+              "is_open": true,
+              "service": "HTTP",
+              "banner": null
+            }
+          ],
+          "closed_ports": [
+            22,
+            143,
+            23,
+            25,
+            3306,
+            53,
+            110,
+            3389,
+            8443,
+            8080,
+            5432
+          ],
+          "scan_duration": 2.01,
+          "open_ports_count": 3
+        },
+        "error": null
+      },
+      "timestamp": "2025-11-09T20:07:00.733489"
+    },
+    {
+      "iteration": 3,
+      "tool": "analyze_headers",
+      "parameters": {
+        "target": "example.com"
+      },
+      "decision": {
+        "goal_complete": false,
+        "goal_complete_reason": "Header analysis not completed",
+        "next_action": "analyze_headers",
+        "parameters": {
+          "target": "example.com"
+        },
+        "reasoning": "Next: analyze headers",
+        "why": "Proceeding with header analysis",
+        "confidence": 0.8
+      },
+      "result": {
+        "success": true,
+        "data": {
+          "target": "example.com",
+          "url_analyzed": "https://example.com/",
+          "status_code": 200,
+          "headers": {
+            "Accept-Ranges": "bytes",
+            "Content-Type": "text/html",
+            "ETag": "\"bc2473a18e003bdb249eba5ce893033f:1760028122.592274\"",
+            "Last-Modified": "Thu, 09 Oct 2025 16:42:02 GMT",
+            "Vary": "Accept-Encoding",
+            "Content-Encoding": "gzip",
+            "Content-Length": "363",
+            "Cache-Control": "max-age=86000",
+            "Date": "Sun, 09 Nov 2025 14:37:01 GMT",
+            "Connection": "keep-alive",
+            "Alt-Svc": "h3=\":443\"; ma=93600"
+          },
+          "security_headers": {
+            "present": [],
+            "missing": [
+              {
+                "header": "Strict-Transport-Security",
+                "severity": "High",
+                "description": "HTTP Strict Transport Security"
+              },
+              {
+                "header": "X-Frame-Options",
+                "severity": "Medium",
+                "description": "Clickjacking protection"
+              },
+              {
+                "header": "X-Content-Type-Options",
+                "severity": "Medium",
+                "description": "MIME type sniffing protection"
+              },
+              {
+                "header": "Content-Security-Policy",
+                "severity": "High",
+                "description": "Content Security Policy"
+              },
+              {
+                "header": "X-XSS-Protection",
+                "severity": "Low",
+                "description": "XSS filter (legacy)"
+              },
+              {
+                "header": "Referrer-Policy",
+                "severity": "Low",
+                "description": "Referrer information control"
+              },
+              {
+                "header": "Permissions-Policy",
+                "severity": "Medium",
+                "description": "Feature policy control"
+              }
+            ],
+            "issues": []
+          },
+          "server_info": {},
+          "information_disclosure": []
+        },
+        "error": null
+      },
+      "timestamp": "2025-11-09T20:07:01.856499"
+    },
+    {
+      "iteration": 4,
+      "tool": "scan_vuln_patterns",
+      "parameters": {
+        "target": "example.com"
+      },
+      "decision": {
+        "goal_complete": false,
+        "goal_complete_reason": "Vulnerability scan not completed",
+        "next_action": "scan_vuln_patterns",
+        "parameters": {
+          "target": "example.com"
+        },
+        "reasoning": "Next: scan for vulnerabilities",
+        "why": "Proceeding with vulnerability pattern scan",
+        "confidence": 0.8
+      },
+      "result": {
+        "success": true,
+        "data": {
+          "target": "example.com",
+          "findings": [],
+          "sensitive_files": [],
+          "url_patterns": [],
+          "summary": {
+            "total_findings": 0,
+            "high_severity": 0,
+            "medium_severity": 0,
+            "low_severity": 0
+          }
+        },
+        "error": null
+      },
+      "timestamp": "2025-11-09T20:07:45.421612"
+    }
+  ],
+  "tool_results": {
+    "validate_target": {
+      "success": true,
+      "data": {
+        "target": "example.com",
+        "is_valid": true,
+        "target_type": "domain",
+        "ip_addresses": [
+          "23.192.228.80",
+          "23.192.228.84",
+          "23.215.0.136",
+          "23.215.0.138",
+          "23.220.75.232",
+          "23.220.75.245"
+        ],
+        "is_reachable": true,
+        "reachability_details": {
+          "https": {
+            "status_code": 200,
+            "accessible": true
+          }
+        }
+      },
+      "error": null
+    },
+    "scan_ports": {
+      "success": true,
+      "data": {
+        "target": "example.com",
+        "ip": "23.192.228.80",
+        "ports_scanned": 14,
+        "open_ports": [
+          {
+            "port": 21,
+            "is_open": true,
+            "service": "FTP",
+            "banner": null
+          },
+          {
+            "port": 443,
+            "is_open": true,
+            "service": "HTTPS",
+            "banner": null
+          },
+          {
+            "port": 80,
+            "is_open": true,
+            "service": "HTTP",
+            "banner": null
+          }
+        ],
+        "closed_ports": [
+          22,
+          143,
+          23,
+          25,
+          3306,
+          53,
+          110,
+          3389,
+          8443,
+          8080,
+          5432
+        ],
+        "scan_duration": 2.01,
+        "open_ports_count": 3
+      },
+      "error": null
+    },
+    "analyze_headers": {
+      "success": true,
+      "data": {
+        "target": "example.com",
+        "url_analyzed": "https://example.com/",
+        "status_code": 200,
+        "headers": {
+          "Accept-Ranges": "bytes",
+          "Content-Type": "text/html",
+          "ETag": "\"bc2473a18e003bdb249eba5ce893033f:1760028122.592274\"",
+          "Last-Modified": "Thu, 09 Oct 2025 16:42:02 GMT",
+          "Vary": "Accept-Encoding",
+          "Content-Encoding": "gzip",
+          "Content-Length": "363",
+          "Cache-Control": "max-age=86000",
+          "Date": "Sun, 09 Nov 2025 14:37:01 GMT",
+          "Connection": "keep-alive",
+          "Alt-Svc": "h3=\":443\"; ma=93600"
+        },
+        "security_headers": {
+          "present": [],
+          "missing": [
+            {
+              "header": "Strict-Transport-Security",
+              "severity": "High",
+              "description": "HTTP Strict Transport Security"
+            },
+            {
+              "header": "X-Frame-Options",
+              "severity": "Medium",
+              "description": "Clickjacking protection"
+            },
+            {
+              "header": "X-Content-Type-Options",
+              "severity": "Medium",
+              "description": "MIME type sniffing protection"
+            },
+            {
+              "header": "Content-Security-Policy",
+              "severity": "High",
+              "description": "Content Security Policy"
+            },
+            {
+              "header": "X-XSS-Protection",
+              "severity": "Low",
+              "description": "XSS filter (legacy)"
+            },
+            {
+              "header": "Referrer-Policy",
+              "severity": "Low",
+              "description": "Referrer information control"
+            },
+            {
+              "header": "Permissions-Policy",
+              "severity": "Medium",
+              "description": "Feature policy control"
+            }
+          ],
+          "issues": []
+        },
+        "server_info": {},
+        "information_disclosure": []
+      },
+      "error": null
+    },
+    "scan_vuln_patterns": {
+      "success": true,
+      "data": {
+        "target": "example.com",
+        "findings": [],
+        "sensitive_files": [],
+        "url_patterns": [],
+        "summary": {
+          "total_findings": 0,
+          "high_severity": 0,
+          "medium_severity": 0,
+          "low_severity": 0
+        }
+      },
+      "error": null
+    }
+  }
+}
